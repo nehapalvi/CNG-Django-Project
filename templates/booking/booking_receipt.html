@@ -1,0 +1,83 @@
+{% block booking_receipt %}
+<div class="card-body p-0 mt-2">
+  <div class="response-detail">
+    <h3 class="text-center font-weight-bold lead bg-secondary text-white p-2">
+      Response Detail
+    </h3>
+
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Reffiling Size</th>
+          <th>Reffiling Cost</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{booking.reffiling.reffiling_size}} Kg.</td>
+          <td>Rs. {{booking.reffiling.price}}</td>
+          <td>{{booking.get_status_display}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="responce-detail">
+    <h3 class="text-center font-weight-bold lead bg-secondary text-white p-2">
+      Gas Station Detail
+    </h3>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>City</th>
+          <th>Station</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>{{booking.city.name}}</td>
+          <td>{{booking.gas_station.name}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="response-detail">
+    <h3 class="text-center font-weight-bold lead bg-secondary text-white p-2">
+      Booking Detail
+    </h3>
+
+    <table class="table table-inverse">
+      <tbody class="text-center">
+        <tr class="bg-danger text-white font-weight-bold">
+          <td>Booking Number</td>
+          <td>{{booking.booking_number}}</td>
+        </tr>
+        <tr class="bg-danger text-white font-weight-bold">
+          <td>Date</td>
+          <td>{{booking.date}}</td>
+        </tr>
+        <tr class="bg-success text-white font-weight-bold">
+          <td>Booking Status</td>
+          <td>{{booking.get_status_display}}</td>
+        </tr>
+        <tr class="bg-secondary text-white font-weight-bold">
+          <td>Name</td>
+          <td>{{booking.connection.name}}</td>
+        </tr>
+        <tr class="bg-secondary text-white font-weight-bold">
+          <td>Email</td>
+          <td>{{booking.connection.email}}</td>
+        </tr>
+        <tr class="bg-secondary text-white font-weight-bold">
+          <td>Phone</td>
+          <td>{{booking.connection.mobile}}</td>
+        </tr>
+        <tr class="bg-secondary text-white font-weight-bold">
+          <td>Address</td>
+          <td>{{booking.connection.address}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock booking_receipt %}
